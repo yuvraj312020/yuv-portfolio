@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --grid-color: rgba(59, 130, 246, 0.08);
+    --glow-blue: rgba(59, 130, 246, 0.16);
+    --glow-violet: rgba(139, 92, 246, 0.14);
+  }
+
+  .dark {
+    --grid-color: rgba(59, 130, 246, 0.075);
+    --glow-blue: rgba(59, 130, 246, 0.2);
+    --glow-violet: rgba(139, 92, 246, 0.18);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  /* Custom slim scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.6);
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .glass-panel {
+    @apply bg-white/75 dark:bg-[#0D1018]/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-slate-900/[0.04] dark:shadow-black/30;
+  }
+
+  .glass-panel-hover {
+    @apply transition-all duration-300 hover:border-blue-500/40 dark:hover:border-blue-400/35 hover:shadow-xl hover:shadow-blue-500/[0.08];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean resume print styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-printable, #resume-printable * {
+    visibility: visible;
+  }
+  #resume-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
